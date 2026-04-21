@@ -1,0 +1,35 @@
+#ifndef MYVECTOR_H
+#define MYVECTOR_H
+
+#include <iostream>
+
+class MyVector{
+	private:
+		int* data;
+		int size;
+		int capacity;
+
+		void resize();
+	public:
+		MyVector();
+		explicit MyVector(int n);
+		MyVector(int n, int value);
+		~MyVector();
+		MyVector(const MyVector& other);
+		MyVector& operator=(const MyVector& other);
+
+		int& operator[](int index);
+		const int& operator[](int index) const;
+
+		void push_back(int value);
+		void insert(int pos, int value);
+		void erase(int pos);
+		void clear();
+		void print() const;
+		void getSize() const;
+		void getCapacity() const;
+		bool empty() const;
+		void pop_back();
+}
+
+#endif
